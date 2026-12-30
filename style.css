@@ -1,0 +1,319 @@
+/* Fördefinerad CSS för att det ska bli trevligt att arbeta med applikationen. Inspireras, men kopiering rakt av till era projekt kommer *inte* att godkännas. Ni får använda egen CSS, men ni ska använda CSS-ramverk också. Jag kommer att visa exempel i slutet av tutorialen.  */
+
+:root {
+  --primary-color: #4b2582;
+  --danger-color: #dc2626;
+  --border-radius: 0.5rem;
+  --light-gray: #e0e0e0;
+  --font-family: 'Segoe UI', system-ui, sans-serif;
+  --space-sm: clamp(0.625rem, 0.5rem + 0.5vw, 0.875rem);
+  --space-md: clamp(0.875rem, 0.75rem + 0.75vw, 1.25rem);
+  --space-lg: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: clamp(0.875rem, 1vw + 0.5rem, 1.125rem);
+  line-height: 1.6;
+  padding: var(--space-md);
+  background-color: #f5f5f5;
+}
+
+/* *** Header *** */
+.page-header {
+  max-width: 1200px;
+  margin: 0 auto var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.page-header h1 {
+  color: var(--primary-color);
+  margin: 0;
+}
+
+/* *** Container *** */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  background-color: #fff;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+}
+
+.left,
+.right {
+  flex: 1 1 300px;
+  border: 1px solid var(--light-gray);
+  border-radius: var(--border-radius);
+  padding: var(--space-md);
+}
+
+/* *** Utility *** */
+.hidden {
+  display: none;
+}
+
+/* *** Formulär *** */
+#userForm {
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+#userForm:not(.hidden) {
+  display: flex;
+}
+
+#userForm h2 {
+  color: var(--primary-color);
+  margin-bottom: var(--space-sm);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-group label {
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: var(--space-sm);
+  border: 1px solid var(--light-gray);
+  border-radius: var(--border-radius);
+  font-family: inherit;
+  font-size: inherit;
+  background-color: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 1px;
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* *** Knappar *** */
+.btn {
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-radius: var(--border-radius);
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.btn-secondary {
+  background-color: var(--light-gray);
+  color: #333;
+}
+
+.btn-danger {
+  background-color: var(--danger-color);
+  color: #fff;
+}
+
+.btn-add {
+  background-color: #059669;
+  color: #fff;
+}
+
+/* *** Användarlista *** */
+.user-list-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.user-list-item {
+  padding: var(--space-md);
+  background-color: #faf8fc;
+  border: 1px solid #e8e0f0;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  transition: all 0.2s ease;
+}
+
+.user-list-item:hover {
+  background-color: #f0ebf5;
+  border-color: var(--primary-color);
+}
+
+.user-list-item.active {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+}
+
+.user-list-item.active .user-username {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.user-list-item .user-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.user-list-item .user-username {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+/* *** Användardetaljer *** */
+.user-card {
+  background: linear-gradient(135deg, #faf8fc 0%, #fff 100%);
+  border: 1px solid #e8e0f0;
+  border-radius: var(--border-radius);
+  padding: var(--space-lg);
+}
+
+.user-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 2px solid #e8e0f0;
+  margin-bottom: var(--space-md);
+}
+
+.user-avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #6b3fa0 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.user-info .user-name {
+  color: var(--primary-color);
+  font-size: 1.25rem;
+  margin: 0 0 0.25rem;
+}
+
+.user-info .user-username {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin: 0 0 0.5rem;
+}
+
+.user-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.user-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid #f0ebf5;
+}
+
+.user-detail:last-child {
+  border-bottom: none;
+}
+
+.user-detail-label {
+  font-weight: 500;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.user-detail-value {
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.user-card-actions {
+  display: flex;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid #e8e0f0;
+}
+
+/* *** Kategoritaggar *** */
+.user-category {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  background-color: #ede9f3;
+  color: var(--primary-color);
+}
+
+.category-admin {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.category-member {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.category-guest {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.category-moderator {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+}
+
+.category-subscriber {
+  background-color: #d1fae5;
+  color: #065f46;
+}
